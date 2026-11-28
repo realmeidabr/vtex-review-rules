@@ -10,5 +10,5 @@ A reviewer downloads these files at the start of every run, so a change here app
 
 Raw URLs for reviewers:
 
-- `https://raw.githubusercontent.com/realmeidabr/qd-review-rules/main/code-review-checklist.md`
-- `https://raw.githubusercontent.com/realmeidabr/qd-review-rules/main/verdict-rule.md`
+- `https://raw.githubusercontent.com/realmeidabr/vtex-review-rules/main/code-review-checklist.md`
+- `https://raw.githubusercontent.com/realmeidabr/vtex-review-rules/main/verdict-rule.md`
