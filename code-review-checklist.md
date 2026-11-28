@@ -5,9 +5,13 @@ The reviewer does not receive the author's reasoning.
 
 ## Scope
 
-1. Review only lines added or changed by the PR. Inherited code is not charged, even if it breaks a rule below.
-2. A deviation already accepted in the PR's technical note is reported as "accepted", not as a deviation.
-3. Merge commits are not checked by C-16.
+1. Review only lines added or changed by the PR. Inherited code is not charged, even if it breaks a rule below. If a
+   new selector reuses an old declaration, report it under "New findings" as low, not as a checklist deviation.
+2. A deviation recorded as accepted in the PR's technical note ("Known findings", "Open points" or an explicit
+   decision) is reported as "accepted (file:line)", not as a deviation, and does not count against the verdict.
+3. Merge commits from the base branch are exempt from C-16.
+4. Conventions of the existing file do not override these rules: a new code comment is in English even if the file
+   uses another language.
 
 ## Checklist
 
