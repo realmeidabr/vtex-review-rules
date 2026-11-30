@@ -4,8 +4,9 @@ Apply `workspace-check.md` first (inputs, build check, calibration, safety, repo
 behavior belongs to `qa-review-checklist.md`.
 
 Measure with `getBoundingClientRect` and `getComputedStyle`, after `document.fonts.ready`, at **1440 and 375** against
-the design snapshot, and at **1280, 1024 and 768** for horizontal scroll, overlap and clipping. No snapshot: use the
-spec table of the technical note and mark every item "design not checked".
+the design snapshot, and at **1280, 1024 and 768** for horizontal scroll, overlap and clipping. Check the design base
+first (`workspace-check.md`, 1a). No snapshot: use the spec table of the technical note and mark every design item
+NOT VERIFIED.
 
 | Id | Rule |
 |---|---|
@@ -18,4 +19,5 @@ spec table of the technical note and mark every item "design not checked".
 | U-07 | **Third-party overlays** (cookie bar, chat, reviews widgets): they do not cover the new content. |
 | U-08 | **DOM and geometry signature vs production:** walk the changed container on the workspace and on production at the same viewport (depth, tag, classes without hashes, relative position, size, computed styles). Report nodes present on one side only and deltas outside the PR scope as regression candidates, saying whether they also exist in production. Exclude third-party and dynamic nodes (sliders, reviews widgets, banners). |
 
-Report order: U-01 to U-08, then regression candidates.
+Report order: U-01 to U-08, then regression candidates. Desktop and mobile rows carry the upstream ids `AV-Dnn` and
+`AV-Mnn`.

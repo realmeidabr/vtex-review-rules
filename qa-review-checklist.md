@@ -16,6 +16,6 @@ Run **every CT** in the test notebook, desktop and iPhone UA, and record status 
 | Q-07 | **Test data:** when a CT needs a product in a given state (out of stock, low stock, a collection), find one through the workspace catalog API from the page context (`/api/catalog_system/pub/products/search?ft=…` or `/<slug>/p`). Return only the fields you need. |
 | Q-08 | **Tagging:** when the notebook or the note lists analytics events, perform the action and check the `dataLayer` push (event name and key fields), desktop and mobile. |
 | Q-09 | **Localization:** every rendered text matches the store's market: currency, language, phone and document masks, placeholders, dates, and the current campaign. Each mismatch is a FAIL. |
-| Q-10 | **Not testable:** say it explicitly, with what is missing (no SKU in that state, needs login, checkout). |
+| Q-10 | **Blocked:** say it explicitly (BLOCKED), with what is missing (no SKU in that state, needs login, checkout). |
 
 Report order: CT-01… in notebook order, then Q-01 to Q-10.

@@ -12,7 +12,36 @@ Both reviewers open the **running workspace** of a pull request, never the code 
    - `desktop.png`, `mobile.png` (and `<state>-desktop.png`, `<state>-mobile.png` for extra states): frames
      exported at 1x, unaltered;
    - `desktop.css`, `mobile.css`: Figma › Copy as code › CSS (all layers) of the same frames;
-   - `frames.md`: the frame width of each export (mobile 360 vs 375 changes margins) and the node links.
+   - `frames.md`: per frame, the design base (section 1a).
+
+## 1a. Design base (the snapshot is the design the code was built on)
+
+The snapshot is frozen when development starts. `frames.md` records, per frame:
+
+| Field | What |
+|---|---|
+| `file_key`, `node_id` | the Figma file and the exported node |
+| `frame_width` | the frame width (mobile 360 vs 375 changes margins) |
+| `scale` | always `1` |
+| `fingerprint` | `sha256` of the node JSON (`document` of `GET /v1/files/<key>/nodes?ids=<id>`), or, when only the file is readable, the file `version`; `method` says which |
+| `exported_at` | when the snapshot was exported |
+| `checked_at`, `checked_fingerprint` | the author's last check of the same node, same method, right before asking for UI review |
+| `files` | `sha256` of every PNG and CSS in the folder |
+
+The reviewer never calls Figma. It checks, offline, before any UI item:
+
+1. Each file's `sha256` matches `files`. Otherwise: "Snapshot altered", every design item BLOCKED.
+2. `checked_at` is later than the PR's last commit outside `docs/`, and `checked_fingerprint` equals `fingerprint`. Otherwise:
+   "Design base not confirmed" (stale check) or "Design changed after development" (fingerprints differ); every
+   design item BLOCKED, never FAIL. A changed design is a scope question for the task owner, not a code defect.
+3. Fields missing: as in 1. A snapshot without a design base is NOT VERIFIED for design.
+
+Equivalence with the upstream skill `quality-visual-fidelity-evidence` (Figma MCP export of the node): a frame
+exported at scale 1, with its width recorded and this design base confirmed, is the same reference. Compare the
+**node** cropped from the frame by its position in the CSS dump, never the whole frame.
+
+**Author side** (before `/ui-review`): read the node again with the same method; equal fingerprint → update
+`checked_at` and `checked_fingerprint` and commit; different → stop and raise it on the task before reviewing.
 
 ## 2. Workspace and routes
 
@@ -41,8 +70,11 @@ Site Editor or the admin. Close only the cookie bar or a pop-up that blocks the 
 ## 6. Report (one PR comment, in English)
 
 1. **Header:** served versions, routes, and whether the design snapshot was present.
-2. **One block per item**, each with status (PASS, FAIL, ACCEPTED or NOT TESTABLE), measured against expected
-   values, and the desktop and mobile screenshots right below that block.
+2. **One block per item**, each with status, measured against expected values, and the desktop and mobile
+   screenshots right below that block. Statuses follow the upstream skills: PASS, FAIL, BLOCKED (could not run: no
+   capture, state not reachable, design base not confirmed) and NOT VERIFIED (ran, but the condition to measure was
+   not met, e.g. viewport ≠ frame); plus ACCEPTED (section 4). Each FAIL states a defect severity: Critical, High,
+   Medium or Low (`quality-defect-severity`, ADC/3004104779).
 3. **Verdict:** PASS when there is no FAIL outside the accepted items; otherwise RETURN, with the FAILs one line each
    and `file:line` when the cause is visible in the diff.
 4. **Not verified:** what could not be checked, and why.
