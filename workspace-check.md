@@ -23,25 +23,30 @@ The snapshot is frozen when development starts. `frames.md` records, per frame:
 | `file_key`, `node_id` | the Figma file and the exported node |
 | `frame_width` | the frame width (mobile 360 vs 375 changes margins) |
 | `scale` | always `1` |
-| `fingerprint` | `sha256` of the node JSON (`document` of `GET /v1/files/<key>/nodes?ids=<id>`), or, when only the file is readable, the file `version`; `method` says which |
 | `exported_at` | when the snapshot was exported |
-| `checked_at`, `checked_fingerprint` | the author's last check of the same node, same method, right before asking for UI review |
-| `files` | `sha256` of every PNG and CSS in the folder |
+| `files` | `sha256` of every PNG and CSS in the folder: this is the fingerprint of the design base |
+| `checked_at`, `checked_files` | the author's last re-export of the same frames (Copy as code › CSS all layers, and PNG at 1x), with the `sha256` of each, right before asking for UI review |
+
+No Figma API or MCP is used: the fingerprint is the snapshot itself. Hash CSS files with LF line endings and no trailing spaces, so a copy
+from the clipboard hashes the same.
 
 The reviewer never calls Figma. It checks, offline, before any UI item:
 
 1. Each file's `sha256` matches `files`. Otherwise: "Snapshot altered", every design item BLOCKED.
-2. `checked_at` is later than the PR's last commit outside `docs/`, and `checked_fingerprint` equals `fingerprint`. Otherwise:
-   "Design base not confirmed" (stale check) or "Design changed after development" (fingerprints differ); every
-   design item BLOCKED, never FAIL. A changed design is a scope question for the task owner, not a code defect.
+2. `checked_at` is later than the PR's last commit outside `docs/`, and every CSS hash in `checked_files` equals the
+   one in `files`. Otherwise: "Design base not confirmed" (stale check) or "Design changed after development" (CSS
+   differs); every design item BLOCKED, never FAIL. A changed design is a scope question for the task owner, not a
+   code defect. A PNG hash that differs while the CSS is equal is listed, not blocking (exports may not be
+   byte-identical), unless the author marked it as a visual change.
 3. Fields missing: as in 1. A snapshot without a design base is NOT VERIFIED for design.
 
 Equivalence with the upstream skill `quality-visual-fidelity-evidence` (Figma MCP export of the node): a frame
 exported at scale 1, with its width recorded and this design base confirmed, is the same reference. Compare the
 **node** cropped from the frame by its position in the CSS dump, never the whole frame.
 
-**Author side** (before `/ui-review`): read the node again with the same method; equal fingerprint → update
-`checked_at` and `checked_fingerprint` and commit; different → stop and raise it on the task before reviewing.
+**Author side** (before `/ui-review`): re-export the same frames the same way and hash them. CSS equal and PNG equal,
+or PNG different but identical when compared side by side at 100% → update `checked_at` and `checked_files` and
+commit; CSS different, or a visible PNG difference → stop and raise it on the task before reviewing.
 
 ## 2. Workspace and routes
 
