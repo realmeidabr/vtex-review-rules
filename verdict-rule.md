@@ -1,9 +1,12 @@
 # Verdict rule (deterministic)
 
-A blocking finding below is a **Blocker** on the official QD scale (`code-review-checklist.md`, Severity). Only a
-Blocker requests changes.
+A blocking finding below is a **Blocker** on the official QD scale (`code-review-checklist.md`, Severity).
 
-**REQUEST CHANGES** if, and only if, the diff has at least one **blocking** finding:
+**REQUEST CHANGES** when there is at least one Blocker, or at least one **Major without a plan** recorded in the PR's
+technical note (fix not done and no plan written there). A Major with a recorded plan, or accepted under the scope
+rules, does not block. This applies to every author.
+
+Blocking findings (Blocker):
 
 1. **Critical vulnerability:**
    - a secret, token, password or key committed;
@@ -24,8 +27,8 @@ Blocker requests changes.
 
 **APPROVE** in every other case. Every non-blocking finding (style, naming, `px` instead of `rem`,
 comment format, commit message, CHANGELOG, tests, suggestions) becomes a comment on an approved review.
-Majors must be fixed or answered with a plan recorded in the technical note (upstream rule); Minors and Suggestions
-are the developer's choice.
+A Major with a plan is listed on the approved review with the plan's `file:line`; Minors and Suggestions are the
+developer's choice.
 
 A defect confirmed by running the workspace (UI or QA lane) is not just a review finding: it is opened as a bug or
 storyfix with the defect severity of `quality-defect-severity` (Critical, High, Medium, Low; ADC/3004104779).
