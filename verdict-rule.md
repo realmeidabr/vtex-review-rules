@@ -26,7 +26,8 @@ Blocking findings (Blocker):
      pre-release pin.
 
 **APPROVE** in every other case. Every non-blocking finding (style, naming, `px` instead of `rem`,
-comment format, commit message, CHANGELOG, tests, suggestions) becomes a comment on an approved review.
+comment format, commit message, CHANGELOG, missing tests on a theme-only change, suggestions) becomes a comment on an
+approved review. Missing tests on React or Node code is a Major (C-15): it blocks without a plan in the technical note.
 A Major with a plan is listed on the approved review with the plan's `file:line`; Minors and Suggestions are the
 developer's choice.
 

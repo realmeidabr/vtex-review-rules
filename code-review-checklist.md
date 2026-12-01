@@ -51,8 +51,8 @@ code review finding, not of a defect (`quality-defect-severity`) nor the priorit
 | Severity | Action | Default for |
 |---|---|---|
 | **Blocker** | Fix before merge | anything listed as blocking in `verdict-rule.md` (includes C-08 and the secret/injection/auth cases of C-20) |
-| **Major** | Fix, or record a plan in the technical note | C-01, C-06, C-07, C-11, C-12, C-13, C-15, C-17, C-18, C-19, other C-20 cases, C-21 |
-| **Minor** | This PR or a future task | C-02, C-03, C-05, C-09, C-10, C-14, C-16, C-22 |
+| **Major** | Fix, or record a plan in the technical note | C-01, C-06, C-07, C-11, C-12, C-13, C-15 (React or Node code), C-17, C-18, C-19, other C-20 cases, C-21 |
+| **Minor** | This PR or a future task | C-02, C-03, C-05, C-09, C-10, C-14, C-15 (theme only: `store/**/*.json[c]`, CSS), C-16, C-22 |
 | **Suggestion** | The author decides | C-04 (raised as a question), readability, naming, duplication with no functional effect |
 
 A finding may be raised one level when its effect is larger than the default (e.g. a C-02 `px` that breaks the
