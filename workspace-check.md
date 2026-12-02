@@ -54,6 +54,11 @@ task before reviewing.
 - Workspace: from the PR body or the technical note. Every URL is the store's public domain with
   `?workspace=<name>`; production is the same URL without the parameter.
 - Routes: the ones in the trigger comment; otherwise the ones in the test notebook. Neither: stop and say so.
+- Scope: when the trigger comment lists CT ids (re-run after a fix, e.g. `/qa-review / CT-02 CT-05`), run only those
+  CTs plus the build check and the console check, and say in the report that the run was partial.
+- Cost: read what plain HTTP requests can answer (served versions, HTML, catalog and search APIs, computed values
+  from the page source) without the browser. Open the browser only for what needs rendering or interaction
+  (layout, clicks, keyboard, screenshots).
 
 ## 3. Build check (always first)
 
